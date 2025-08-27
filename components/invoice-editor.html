@@ -1,0 +1,89 @@
+<section class="invoice-editor full-width-pdf">
+    <div class="invoice-header-row">
+        <div class="company-block">
+            <input type="text" class="input-title" value="InvoiceZelaya Trucking" id="companyName" />
+            <textarea id="companyAddress">Dirección de la empresa
+Ciudad, País
+Tel: 555-1234</textarea>
+            <div class="invoice-meta-block">
+                <div class="meta-row">
+                    <label>Número de Invoice</label>
+                    <input type="text" id="invoiceNumber" value="0001" />
+                </div>
+                <div class="meta-row">
+                    <label>Fecha</label>
+                    <input type="date" id="invoiceDate" />
+                </div>
+                <div class="meta-row">
+                    <label>Vencimiento</label>
+                    <input type="date" id="dueDate" />
+                </div>
+                <div class="meta-row">
+                    <label>Términos</label>
+                    <input type="text" id="terms" value="Net 30" />
+                </div>
+            </div>
+        </div>
+        <div class="company-logo">
+            <input type="file" id="logoInput" accept="image/*" style="display:none;" />
+            <div id="logoPreview" class="logo-preview" onclick="document.getElementById('logoInput').click()">Subir Logo</div>
+        </div>
+    </div>
+    <!-- Se eliminan los bloques de pick up y deliver -->
+    <div class="invoice-table-section">
+        <table class="invoice-table full-width-table" id="invoiceTable">
+            <thead>
+                <tr>
+                    <th style="width:5%">#</th>
+                    <th style="width:20%">DATE</th>
+                    <th style="width:25%">Product or Service</th>
+                    <th style="width:30%">Description</th>
+                    <th style="width:15%">Rate (USD)</th>
+                    <th style="width:5%"></th>
+                </tr>
+            </thead>
+            <tbody id="invoiceTableBody">
+                <tr>
+                    <td>1</td>
+                    <td><input type="date" class="table-input" /></td>
+                    <td>
+                        <select class="table-input product-select">
+                            <option value="trucking">Trucking</option>
+                        </select>
+                        <button type="button" class="add-product">+</button>
+                    </td>
+                    <td><input type="text" class="table-input" /></td>
+                    <td><input type="number" min="0" value="0" class="table-input rate-input" /></td>
+                    <td><button type="button" class="remove-row">🗑️</button></td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" style="text-align:right;font-weight:bold;">Total:</td>
+                    <td id="invoiceTotal" style="font-weight:bold;">0</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+        <button type="button" id="addRow">Agregar línea</button>
+    </div>
+    <div class="invoice-signatures full-width-signatures">
+        <div class="signature-block">
+            <label>Shipper Signature</label>
+            <input type="text" class="signature-input" placeholder="Firma del shipper" />
+        </div>
+        <div class="signature-block">
+            <label>Driver Signature</label>
+            <input type="text" class="signature-input" placeholder="Firma del driver" />
+        </div>
+        <div class="signature-block">
+            <label>Consignee Signature</label>
+            <input type="text" class="signature-input" placeholder="Firma del consignee" />
+        </div>
+    </div>
+    <div class="invoice-actions">
+        <button type="button" id="saveInvoice">Guardar Invoice</button>
+        <button type="button" id="exportPDF">Exportar a PDF</button>
+        <button type="button" onclick="window.navigate('')">Volver al menú</button>
+    </div>
+</section>

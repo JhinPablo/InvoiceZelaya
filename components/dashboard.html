@@ -1,0 +1,24 @@
+<section class="dashboard-modern">
+    <h2>Dashboard</h2>
+    <div class="dashboard-filters">
+        <label>Filtrar por conductor:
+            <select id="filterDriver"></select>
+        </label>
+    </div>
+    <div class="dashboard-cards">
+        <div class="card stat-card">
+            <div class="stat-label">Earnings</div>
+            <div class="stat-value" id="earnings">0</div>
+        </div>
+        <div class="card stat-card">
+            <div class="stat-label">Debt</div>
+            <div class="stat-value" id="debt">0</div>
+        </div>
+    </div>
+    <div class="profile-card" id="driverProfile"></div>
+    <div class="dashboard-actions">
+        <button id="goToForm">Crear nuevo Invoice</button>
+        <button onclick="window.navigate('#invoice-editor')">Editor profesional de Invoice</button>
+        <button onclick="window.navigate('')">Volver al menú</button>
+    </div>
+</section>

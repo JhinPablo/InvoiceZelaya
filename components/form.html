@@ -1,0 +1,35 @@
+<form id="invoiceForm" class="form-modern">
+    <h2>Crear Invoice</h2>
+    <div class="form-group">
+        <label>Conductor</label>
+        <input type="text" name="driver" required placeholder="Nombre del conductor">
+    </div>
+    <div class="form-group">
+        <label>Dirección de Shipment</label>
+        <input type="text" name="shipment_address" required placeholder="Dirección de entrega">
+    </div>
+    <div class="form-group">
+        <label>Horario de Entrega</label>
+        <input type="text" name="delivery_time" required placeholder="Ej: 10:00 AM - 2:00 PM">
+    </div>
+    <div class="form-group">
+        <label>Tipo de Entrega</label>
+        <select name="delivery_type" required>
+            <option value="pallets">Pallets</option>
+            <option value="carga">Carga</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Tipo de Mercancía</label>
+        <input type="text" name="merchandise_type" required placeholder="Ej: Electrónica, Alimentos, etc.">
+    </div>
+    <div class="form-group">
+        <label>Adjuntar Documentos</label>
+        <input type="file" name="documents" multiple>
+    </div>
+    <div class="form-actions">
+        <button type="submit">Guardar Invoice</button>
+        <button type="button" id="volverDashboard">Volver al Dashboard</button>
+        <button type="button" onclick="window.navigate('#invoice-editor')">Editor profesional de Invoice</button>
+    </div>
+</form>
